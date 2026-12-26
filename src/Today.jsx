@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { REST_OPTIONS, SESSION_MINUTES } from './config.js';
 import { BY_ID, EXERCISES } from './exercises.js';
 import { fromUnit, lastEntry, pretty, toUnit, uid, usageCounts } from './store.js';
-import { Icon, Num, Sheet, UnitToggle } from './ui.jsx';
+import { Icon, Num, Sheet, UnitToggle, Photo } from './ui.jsx';
 import { Figure } from './figures.jsx';
 
 export const newEntry = (data, ex, date) => {
@@ -27,7 +27,7 @@ export function Picker({ data, onPick, onClose }) {
       <p className="muted small">Your most-logged picks come first.</p>
       {list.map((e) => (
         <button key={e.id} className="pick" onClick={() => onPick(e.id)}>
-          <Icon n={e.group === 'strength' ? 'shield' : e.group === 'cardio' ? 'bolt' : 'dpad'} />
+          <Photo ex={e} className="thumb" />
           <span>{e.name}</span>
           {counts[e.id] ? <em className="badge">{counts[e.id]}×</em> : <em className="muted">+</em>}
         </button>
@@ -38,8 +38,17 @@ export function Picker({ data, onPick, onClose }) {
 }
 
 export function HowTo({ ex }) {
+  const [big, setBig] = useState(false);
   return (
     <div className="howto">
+      {ex.image && (
+        <button className={'preview' + (big ? ' big' : '')} aria-expanded={big} onClick={() => setBig(!big)}
+          aria-label={big ? 'Shrink photos' : `Expand photos of ${ex.name}`}>
+          {[0, 1].map((n) => <Photo key={n} ex={ex} className="frame" alt={`${ex.name}, position ${n + 1}`}
+            src={ex.image.replace(/\d\.jpg$/, `${n}.jpg`)} />)}
+          <small>{big ? 'Tap to shrink' : 'Tap to expand'}</small>
+        </button>
+      )}
       <Figure id={ex.id} name={ex.name} />
       <ol>{ex.steps.map((s) => <li key={s}>{s}</li>)}</ol>
       <p className="safe"><Icon n="shield" /> <span>{ex.safe}</span></p>
@@ -56,7 +65,7 @@ function EntryCard({ entry, unit, edit, onRemove, onSwap, onSetDone }) {
     <article className="cart">
       <div className="ridges" />
       <header className="label">
-        <Icon n={ex.group === 'strength' ? 'shield' : ex.type === 'cardio' && ex.group === 'cardio' ? 'bolt' : 'dpad'} />
+        <Photo key={ex.id} ex={ex} className="thumb" />
         <h3>{ex.name}</h3>
         <button className="x" onClick={onRemove} aria-label={`Remove ${ex.name}`}>×</button>
       </header>

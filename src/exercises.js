@@ -76,4 +76,21 @@ export const EXERCISES = [
     'Gentle range only. No forcing and no bouncing.',
     ['Cat-cow, 8 slow reps.','Half-kneeling hip flexor stretch on a cushion, 30s a side.','Hamstring stretch with a strap or towel, 30s a side.','Easy pendulum arm circles for the shoulder.']),
 ];
+// Photos: yuhonas/free-exercise-db (public domain), pinned to one commit so links don't shift.
+// [folder, frame shown in the thumbnail]. No entry = retro icon instead.
+const DB = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/a304abf2afcf2d2e89db658431f2a1ae52b5ebf1/exercises/';
+const PHOTOS = {
+  legpress: ['Leg_Press', 0], csrow: ['Dumbbell_Incline_Row', 0], dbpress: ['Dumbbell_Bench_Press_with_Neutral_Grip', 0],
+  glutebridge: ['Butt_Lift_Bridge', 1], pulldown: ['V-Bar_Pulldown', 0], cablerow: ['Seated_Cable_Rows', 0],
+  facepull: ['Face_Pull', 1], boxsquat: ['Goblet_Squat', 1], hamcurl: ['Lying_Leg_Curls', 0],
+  extrot: ['External_Rotation', 1], deadbug: ['Dead_Bug', 0], plank: ['Plank', 1],
+  incline: ['Walking_Treadmill', 0], bike: ['Bicycling_Stationary', 0], recumbent: ['Recumbent_Bike', 0],
+  elliptical: ['Elliptical_Trainer', 1], rower: ['Rowing_Stationary', 0], walkpad: ['Walking_Treadmill', 0],
+  outbike: ['Bicycling', 0], mobility: ['Cat_Stretch', 0],
+};
+EXERCISES.forEach((e) => {
+  const [dir, frame] = PHOTOS[e.id] || [];
+  e.image = dir ? `${DB}${dir}/${frame}.jpg` : null;
+});
+
 export const BY_ID = Object.fromEntries(EXERCISES.map((e) => [e.id, e]));

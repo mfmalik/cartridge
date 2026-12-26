@@ -1,5 +1,5 @@
 // Tweak me: everything personal lives here.
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.2.0';
 export const START_WEIGHT_LB = 195;
 export const CALENDAR_START = '2027-01-01';
 export const C = {

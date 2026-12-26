@@ -107,8 +107,17 @@ nav{position:fixed;z-index:6;bottom:0;left:50%;transform:translateX(-50%);width:
 .sheet-head h2{margin:0}
 .sheet-body{overflow:auto;padding:0 16px calc(24px + env(safe-area-inset-bottom));overscroll-behavior:contain}
 .pick{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;text-align:left;border:0;border-bottom:1px solid #54585a66;background:none;color:var(--lav)}
-.pick span{flex:1;color:var(--ink)}
+.pick>span:not(.photo){flex:1;color:var(--ink)}
 .pick em{font-style:normal}
+.photo{position:relative;display:grid;place-items:center;overflow:hidden;background:#1e2026;border:1px solid #54585a;color:var(--lav)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo.loading img{opacity:0}
+.thumb{flex:none;width:56px;height:56px;border-radius:12px}
+.pick{padding:6px 0}
+.preview{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:10px;padding:0;border:0;background:none}
+.preview .frame{aspect-ratio:3/2;border-radius:10px}
+.preview.big{grid-template-columns:1fr}
+.preview small{grid-column:1/-1;font-size:11px;color:#9a9d9c}
 .badge{font-style:normal;font-size:11px;font-weight:800;background:var(--pur);border:1px solid var(--lav);border-radius:10px;padding:1px 7px;color:#fff}
 .dialog{background:var(--panel);border:2px solid var(--lav);border-radius:16px;padding:18px;max-width:360px}
 .blow{width:100%;margin:22px 0 8px;min-height:44px;border-radius:10px;border:1px dashed var(--slate);background:none;color:#e3a3ad;font-size:13px}

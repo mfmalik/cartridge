@@ -85,3 +85,23 @@ export const UnitToggle = ({ unit, set }) => (
     <b className={unit === 'lbs' ? 'on' : ''}>lbs</b><b className={unit === 'kg' ? 'on' : ''}>kg</b>
   </button>
 );
+
+const groupIcon = (ex) => (ex.group === 'strength' ? 'shield' : ex.group === 'cardio' ? 'bolt' : 'dpad');
+
+// Remote photo with the retro icon as fallback (no photo, offline, weak signal).
+export function Photo({ ex, src = ex.image, className, alt = '' }) {
+  const [state, setState] = useState('loading');
+  const [tries, setTries] = useState(0);
+  useEffect(() => { // try again when the signal comes back
+    const again = () => { setState((s) => (s === 'failed' ? 'loading' : s)); setTries((n) => n + 1); };
+    window.addEventListener('online', again);
+    return () => window.removeEventListener('online', again);
+  }, []);
+  return (
+    <span className={`photo ${className} ${state}`}>
+      {(state !== 'ok' || !src) && <Icon n={groupIcon(ex)} s={24} />}
+      {src && state !== 'failed' && <img key={tries} src={src} alt={alt} loading="lazy" decoding="async" crossOrigin="anonymous"
+        onLoad={() => setState('ok')} onError={() => setState('failed')} />}
+    </span>
+  );
+}
