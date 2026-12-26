@@ -68,7 +68,7 @@ export default function App() {
       </header>
       {saveFailed && <p className="warn banner" role="alert">This browser isn’t saving data. Export a backup from Settings.</p>}
       <main>
-        {tab === 'today' && <Today {...shared} date={date} goToday={() => setEditing(null)} startRest={startRest} />}
+        {tab === 'today' && <Today {...shared} date={date} goToday={() => setEditing(null)} startRest={startRest} stopRest={() => setRest(null)} />}
         {tab === 'cal' && <Calendar {...shared} openDay={(d) => { setEditing(d === today ? null : d); setTab('today'); }} />}
         {tab === 'weight' && <Weight {...shared} />}
         {tab === 'lib' && <Library data={data} />}

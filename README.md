@@ -42,6 +42,7 @@ Commit the new `index.html` with your changes.
 |---|---|
 | `src/config.js` | start weight, calendar start date, session and rest options, colors |
 | `src/exercises.js` | exercise list, form cues, swaps, photo links |
+| `src/calories.js` | calorie-burn estimate (activity values, minutes per set) |
 | `src/figures.jsx` | the movement diagrams |
 | `src/styles.css` | all styling |
 | `src/Today.jsx`, `Calendar.jsx`, `Weight.jsx`, `Library.jsx`, `Settings.jsx` | one screen each |

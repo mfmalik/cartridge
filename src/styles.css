@@ -117,7 +117,17 @@ nav{position:fixed;z-index:6;bottom:0;left:50%;transform:translateX(-50%);width:
 .preview{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:10px;padding:0;border:0;background:none}
 .preview .frame{aspect-ratio:3/2;border-radius:10px}
 .preview.big{grid-template-columns:1fr}
+.shot{position:relative;display:block}
+.shot .frame{display:grid;width:100%}
+.shot b{position:absolute;left:6px;top:6px;width:22px;height:22px;border-radius:50%;background:#514689;border:1px solid #a7a4e0;font-size:12px;display:grid;place-items:center}
+.chips.filters{margin-top:8px}
+.cart{scroll-margin-top:calc(80px + env(safe-area-inset-top))}
+.howbtn{margin:8px 0}
+.howto .figure+ol,.howto ol{margin-top:6px}
 .preview small{grid-column:1/-1;font-size:11px;color:#9a9d9c}
+.pick small{display:block;font-size:12px}
+.kcal{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--lav);margin:8px 0!important}
+.total{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--char);border-radius:12px;padding:10px 12px}
 .badge{font-style:normal;font-size:11px;font-weight:800;background:var(--pur);border:1px solid var(--lav);border-radius:10px;padding:1px 7px;color:#fff}
 .dialog{background:var(--panel);border:2px solid var(--lav);border-radius:16px;padding:18px;max-width:360px}
 .blow{width:100%;margin:22px 0 8px;min-height:44px;border-radius:10px;border:1px dashed var(--slate);background:none;color:#e3a3ad;font-size:13px}

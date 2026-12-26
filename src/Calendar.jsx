@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CALENDAR_START } from './config.js';
 import { BY_ID } from './exercises.js';
+import { dayKcal } from './calories.js';
 import { parseYmd, pretty, toUnit, ymd } from './store.js';
 
 const add = (s, n) => { const d = parseYmd(s); d.setDate(d.getDate() + n); return ymd(d); };
@@ -32,6 +33,8 @@ export default function Calendar({ data, today, openDay }) {
 
   const day = data.days[sel] || { entries: [] };
   const weight = data.weights[sel];
+  const burns = Object.keys(data.days).filter((k) => k.slice(0, 7) === sel.slice(0, 7)).map((k) => dayKcal(data, k)).filter(Boolean);
+  const average = burns.length ? Math.round(burns.reduce((a, b) => a + b, 0) / burns.length) : 0;
   const took = day.startedAt && day.finishedAt ? Math.round((day.finishedAt - day.startedAt) / 60000) : null;
 
   return (
@@ -61,6 +64,8 @@ export default function Calendar({ data, today, openDay }) {
       </div>
       <p className="legend"><i className="p" /> strength <i className="l" /> cardio / walk</p>
 
+      {average > 0 && <p className="total">Average burn in {pretty(sel, { month: 'long' })}: ≈ <b>{average}</b> kcal per workout day</p>}
+
       <article className="cart">
         <div className="ridges" />
         <header className="label"><h3>{pretty(sel, { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' })}</h3></header>
@@ -68,6 +73,7 @@ export default function Calendar({ data, today, openDay }) {
           <p>Morning weigh-in: {weight ? <b>{toUnit(weight, data.unit)} {data.unit}</b> : <span className="muted">not logged</span>}</p>
           {day.entries.length > 0 && (day.minutes || took !== null) && <p>Session: {took !== null ? `${took} min logged` : 'not timed'}{day.minutes && ` · target ${day.minutes} min`}</p>}
           {day.entries.map((e) => <div className="line" key={e.id}><b>{BY_ID[e.ex].name}</b><span>{summarize(e, data.unit)}</span></div>)}
+          {dayKcal(data, sel) > 0 && <p>Estimated burn: <b>≈ {dayKcal(data, sel)} kcal</b></p>}
           {!day.entries.length && <p className="muted">No workout logged.</p>}
           {sel <= today && <button className="mini wide" onClick={() => openDay(sel)}>{day.entries.length ? 'Edit this day' : 'Log this day'}</button>}
         </div>
