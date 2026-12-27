@@ -34,7 +34,7 @@ export function sanitize(raw) {
       startedAt: +d.startedAt || undefined,
       finishedAt: +d.finishedAt || undefined,
       entries: (Array.isArray(d.entries) ? d.entries : []).filter((e) => e && BY_ID[e.ex]).map((e) => ({
-        id: String(e.id || uid()), ex: e.ex,
+        id: String(e.id || uid()), ex: e.ex, saved: !!e.saved,
         sets: (Array.isArray(e.sets) ? e.sets : []).map((s) => ({ w: num(obj(s).w), r: num(obj(s).r), done: !!obj(s).done })),
         duration: num(e.duration), distance: num(e.distance), effort: num(e.effort),
       })),

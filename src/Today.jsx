@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { REST_OPTIONS, SESSION_MINUTES } from './config.js';
 import { BY_ID, EXERCISES, GEAR } from './exercises.js';
 import { fromUnit, lastEntry, pretty, toUnit, uid, usageCounts } from './store.js';
@@ -71,13 +71,60 @@ export function HowTo({ ex, onCard }) {
   );
 }
 
+// Short lines shown once an exercise is saved.
+function savedLines(entry, unit) {
+  const ex = BY_ID[entry.ex];
+  if (ex.type === 'cardio') {
+    return [[entry.duration && `${entry.duration} min`, entry.distance && `${entry.distance} km`, entry.effort && `effort ${entry.effort}/10`].filter(Boolean).join(' · ')];
+  }
+  const done = entry.sets.filter((s) => s.done);
+  const sets = done.length ? done : entry.sets;
+  const load = (s) => (s.w === '' ? 'bodyweight' : `${toUnit(s.w, unit)} ${unit}`);
+  const amount = (s) => `${s.r || 0} ${ex.type === 'hold' ? 'sec' : 'reps'}`;
+  const line = (s) => (ex.type === 'hold' ? amount(s) : `${amount(s)} · ${load(s)}`);
+  if (sets.every((s) => line(s) === line(sets[0]))) return [`${sets.length} ${sets.length === 1 ? 'set' : 'sets'} × ${line(sets[0])}`];
+  return sets.map((s, i) => `Set ${i + 1}: ${line(s)}`);
+}
+
 function EntryCard({ entry, unit, kg, isNew, edit, onRemove, onSwap, onSetDone }) {
   const ex = BY_ID[entry.ex];
   const [how, setHow] = useState(isNew); // open the first time you pick it
   const [swap, setSwap] = useState(false);
+  const ref = useRef();
   const logged = entry.sets.some((s) => s.done) || entry.duration || entry.distance;
+  const canSave = ex.type === 'cardio' ? !!(entry.duration || entry.distance) : entry.sets.some((s) => s.r);
+  const save = () => {
+    edit((e) => {
+      // nothing ticked means you did them all
+      if (!e.sets.some((s) => s.done)) e.sets.forEach((s) => { s.done = !!s.r; });
+      e.saved = true;
+    });
+    setHow(false); setSwap(false);
+    const card = ref.current;
+    setTimeout(() => card?.scrollIntoView?.({ block: 'nearest' }), 60);
+  };
+
+  if (entry.saved) {
+    return (
+      <article className="cart saved" ref={ref}>
+        <div className="ridges" />
+        <header className="label">
+          <Photo key={ex.id} ex={ex} className="thumb" />
+          <h3>{ex.name}</h3>
+          <button className="x" onClick={onRemove} aria-label={`Remove ${ex.name}`}>×</button>
+        </header>
+        <div className="summary">
+          <div>
+            {savedLines(entry, unit).map((t) => <p key={t}><b>{t}</b></p>)}
+            {entryKcal(entry, kg) > 0 && <p className="kcal"><Icon n="bolt" s={13} /> ≈ {entryKcal(entry, kg)} kcal</p>}
+          </div>
+          <button className="mini" onClick={() => edit((e) => { e.saved = false; })} aria-label={`Edit ${ex.name}`}>Edit</button>
+        </div>
+      </article>
+    );
+  }
   return (
-    <article className="cart">
+    <article className="cart" ref={ref}>
       <div className="ridges" />
       <header className="label">
         <Photo key={ex.id} ex={ex} className="thumb" />
@@ -118,6 +165,7 @@ function EntryCard({ entry, unit, kg, isNew, edit, onRemove, onSwap, onSetDone }
             </div>
           </>
         )}
+        <button className="btn b wide savebtn" disabled={!canSave} onClick={save}>✓ Save</button>
         <button className="mini wide swapbtn" aria-expanded={swap} onClick={() => setSwap(!swap)}><Icon n="dpad" s={12} /> Swap Exercise</button>
         {swap && (
           <div className="swaps">

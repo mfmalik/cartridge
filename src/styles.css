@@ -128,6 +128,12 @@ nav{position:fixed;z-index:6;bottom:0;left:50%;transform:translateX(-50%);width:
 .pick small{display:block;font-size:12px}
 .kcal{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--lav);margin:8px 0!important}
 .total{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--char);border-radius:12px;padding:10px 12px}
+.summary{display:flex;align-items:center;gap:10px;padding:8px 12px 12px}
+.summary>div{flex:1;min-width:0}
+.summary p{margin:2px 0}
+.summary .kcal{margin:4px 0 0!important}
+.summary .mini{min-width:64px;min-height:44px}
+.savebtn{margin-top:12px}
 .badge{font-style:normal;font-size:11px;font-weight:800;background:var(--pur);border:1px solid var(--lav);border-radius:10px;padding:1px 7px;color:#fff}
 .dialog{background:var(--panel);border:2px solid var(--lav);border-radius:16px;padding:18px;max-width:360px}
 .blow{width:100%;margin:22px 0 8px;min-height:44px;border-radius:10px;border:1px dashed var(--slate);background:none;color:#e3a3ad;font-size:13px}
